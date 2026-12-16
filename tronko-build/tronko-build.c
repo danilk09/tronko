@@ -587,8 +587,11 @@ double calculateSPArr(struct masterArr *m) {
     for (i = 0; i < m->numbase; i++) {
         for (j = 0; j < m->numspec; j++) {
             for (k = j + 1; k < m->numspec; k++) {
-                if (m->msa[partition[j] - m->numspec + 1][i] ==
-                    m->msa[partition[k] - m->numspec + 1][i]) {
+                if (m->msa[partition[j] - m->numspec + 1][i] != 4 &&
+                    m->msa[partition[k] - m->numspec + 1][i] != 4 && 
+                    m->msa[partition[j] - m->numspec + 1][i] ==
+                    m->msa[partition[k] - m->numspec + 1][i]
+                    ) {
                     SPscore = SPscore + 3;
                 } else if (m->msa[partition[j] - m->numspec + 1][i] != 4 &&
                            m->msa[partition[k] - m->numspec + 1][i] != 4 &&
