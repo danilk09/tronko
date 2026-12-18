@@ -5,7 +5,8 @@ set -euo pipefail
 
 # ---- settings ----
 SP=${SP:-$HOME/sp_test}         # contains tronko_main/, tronko_new/, deps/gsl/
-PREP=$SP/prep                   # output folder of prepare.py
+PREP=${PREP:-$SP/prep}          # output folder of prepare.py
+RUNS=${RUNS:-$SP/runs}          # where builds and results are written
 CPUS=0-7                        # cores you may use
 NTHREADS=8                      # number of cores in CPUS
 MEM_GB=32                       # memory limit per command
@@ -31,7 +32,7 @@ for v in $VERSIONS; do
     B=$(find_bin "$v" tronko-build)
     A=$(find_bin "$v" tronko-assign)
     [ -n "$B" ] && [ -n "$A" ] || { echo "ERROR: binaries for tronko_$v not found"; exit 1; }
-    OUT=$SP/runs/$v
+    OUT=$RUNS/$v
     mkdir -p "$OUT/build" "$OUT/results"
 
     if [ ! -s "$OUT/build/reference_tree.txt" ]; then
@@ -51,4 +52,4 @@ for v in $VERSIONS; do
     done
 done
 
-python3 "$HERE/score.py" --truth "$PREP/query_truth.txt" --runs "$SP/runs" --out "$SP/runs/score"
+python3 "$HERE/score.py" --truth "$PREP/query_truth.txt" --runs "$RUNS" --out "$RUNS/score"
